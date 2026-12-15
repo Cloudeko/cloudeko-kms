@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package cloudeko.kms.v1;
+
+option java_multiple_files = true;
+option java_outer_classname = "ServiceProto";
+option java_package = "dev.cloudeko.kms.api.v1";
+
+// The key service: one key that encrypts and decrypts data keys. The service makes the key at its first start and
+// never replaces it. It opens its socket only once it has its key, so a service that answers is ready. Every program
+// that can connect to its socket can call it. An error never contains a plaintext or a ciphertext.
+service KeyService {
+  // Returns the version of the service.
+  rpc GetStatus(GetStatusRequest) returns (GetStatusResponse);
+
+  // Encrypts a data key with the key of the service. Fails with `INVALID_ARGUMENT` when the plaintext is empty or
+  // longer than 64 bytes.
+  rpc Encrypt(EncryptRequest) returns (EncryptResponse);
+
+  // Decrypts what `Encrypt` returned. Fails with `INVALID_ARGUMENT` when the ciphertext was changed, cut short or made
+  // longer, or when another key encrypted it.
+  rpc Decrypt(DecryptRequest) returns (DecryptResponse);
+}
+
+// A request for the status of the service.
+message GetStatusRequest {
+}
+
+// The status of the service.
+message GetStatusResponse {
+  // The version of the service, such as `0.1.0`.
+  string version = 1;
+}
+
+// A data key to encrypt.
+message EncryptRequest {
+  // The data key. Required, 1 to 64 bytes.
+  bytes plaintext = 1;
+}
+
+// An encrypted data key.
+message EncryptResponse {
+  // The data key, encrypted: 33 bytes more than the plaintext. The same data key gives a different ciphertext at each
+  // call. The caller stores it as it is, to pass it to `Decrypt`.
+  bytes ciphertext = 1;
+}
+
+// A data key to decrypt.
+message DecryptRequest {
+  // What `Encrypt` returned. Required.
+  bytes ciphertext = 1;
+}
+
+// A decrypted data key.
+message DecryptResponse {
+  // The data key.
+  bytes plaintext = 1;
+}

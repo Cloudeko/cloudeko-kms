@@ -1,0 +1,81 @@
+name: native
+
+# The native binary of each Linux platform, built in the Mandrel builder image as on a developer machine, and started
+# once. Called by build.yml, and by release-please.yml with the tag of a release, to which it attaches the binaries.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  MAVEN_ARGS: --batch-mode --no-transfer-progress
+  MANDREL_IMAGE: quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:25.0.5.1-Final-java25
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x64
+            runner: ubuntu-latest
+          - platform: linux-arm64
+            runner: ubuntu-24.04-arm
+    name: native (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.sha }}
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build the native image
+        run: |
+          mkdir -p "$HOME/.m2"
+          maven="$(dirname "$(dirname "$(readlink -f "$(command -v mvn)")")")"
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/home/build -e MAVEN_ARGS \
+            -v "$HOME/.m2:/home/build/.m2" -v "$maven:/opt/maven:ro" -v "$PWD:$PWD" -w "$PWD" \
+            --entrypoint /opt/maven/bin/mvn "$MANDREL_IMAGE" \
+            -Pnative package -DskipTests -Dspotless.check.skip=true
+
+      - name: Run the binary
+        run: |
+          binary=cloudeko-kms/target/cloudeko-kms
+          set +e; "$binary"; code=$?; set -e
+          [ "$code" -eq 2 ] || { echo "Without arguments, the binary exits with $code, not 2."; exit 1; }
+          "$binary" "$RUNNER_TEMP/kms" "$RUNNER_TEMP/kms.sock" &
+          pid=$!
+          for _ in $(seq 100); do [ -S "$RUNNER_TEMP/kms.sock" ] && break; sleep 0.1; done
+          [ -S "$RUNNER_TEMP/kms.sock" ] || { echo "The binary did not open its socket."; exit 1; }
+          [ -s "$RUNNER_TEMP/kms/keyset.json" ] || { echo "The binary did not write its keyset."; exit 1; }
+          kill -TERM "$pid"
+          wait "$pid"
+
+      - name: Name the binary
+        run: cp cloudeko-kms/target/cloudeko-kms "cloudeko-kms-${{ matrix.platform }}"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cloudeko-kms-${{ matrix.platform }}
+          path: cloudeko-kms-${{ matrix.platform }}
+          if-no-files-found: error
+
+      - name: Attach the binary to the release
+        if: inputs.tag != ''
+        run: gh release upload "${{ inputs.tag }}" "cloudeko-kms-${{ matrix.platform }}" --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
