@@ -1,11 +1,11 @@
 name: native
 
-# The native binary of each Linux platform, built in the Mandrel builder image as on a developer machine, and started
-# once. Called by build.yml, and by release-please.yml with the tag of a release, to which it attaches the binaries.
+# The native binary of each Linux platform, built in the Mandrel builder image as on a developer machine, started
+# once, and uploaded as an artifact. Called by build.yml, and by release-please.yml with the tag of a release.
 on:
   workflow_call:
     inputs:
-      tag:
+      ref:
         required: false
         type: string
         default: ''
@@ -30,12 +30,10 @@ jobs:
     name: native (${{ matrix.platform }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.tag || github.sha }}
+          ref: ${{ inputs.ref || github.sha }}
 
       - uses: actions/setup-java@v6
         with:
@@ -73,9 +71,3 @@ jobs:
           name: cloudeko-kms-${{ matrix.platform }}
           path: cloudeko-kms-${{ matrix.platform }}
           if-no-files-found: error
-
-      - name: Attach the binary to the release
-        if: inputs.tag != ''
-        run: gh release upload "${{ inputs.tag }}" "cloudeko-kms-${{ matrix.platform }}" --clobber
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
