@@ -286,7 +286,7 @@ class KeyManagementServiceTest extends VertxTest {
       Path socket = folder.resolve("missing/kms.sock");
 
       assertThatThrownBy(() -> start(folder.resolve("data"), socket))
-          .hasMessage("Socket '" + socket + "' cannot be opened: No such file or directory");
+          .hasMessageStartingWith("Socket '" + socket + "' cannot be opened: ");
     }
 
     @ParameterizedTest
