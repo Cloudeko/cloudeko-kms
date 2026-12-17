@@ -31,11 +31,8 @@ import java.nio.file.Path;
  * Undeploying it closes the socket and deletes its file. Every program that can connect to the socket can call the
  * service.
  *
- * <h2><a id="threads">Threads</a></h2>
- *
  * <p>
- * Reading and writing files, encrypting and decrypting run on worker threads, never on an event loop. Calls run at the
- * same time, and no call waits for another.
+ * Calls run at the same time, and no call waits for another.
  *
  * @apiNote The command {@code cloudeko-kms} deploys the service, and undeploys it on {@code SIGTERM}:
  *

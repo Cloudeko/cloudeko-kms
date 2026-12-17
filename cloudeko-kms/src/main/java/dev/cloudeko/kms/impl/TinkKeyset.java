@@ -6,8 +6,8 @@ import io.vertx.core.Future;
 import io.vertx.core.Vertx;
 
 /**
- * A {@link Keyset} over the AEAD primitive of a keyset of Tink, which is safe to use from many threads at once. It
- * encrypts with no associated data, and runs each call on a worker thread without waiting for the calls before it.
+ * A {@link Keyset} over the AEAD primitive of a keyset of Tink. It encrypts with no associated data, and runs each
+ * call without waiting for the calls before it.
  */
 final class TinkKeyset implements Keyset {
 

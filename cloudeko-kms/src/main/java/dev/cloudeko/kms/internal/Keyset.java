@@ -12,11 +12,9 @@ import io.vertx.core.Future;
  * is new for each call, the encrypted bytes and a 16-byte tag. The same plaintext gives a different ciphertext at each
  * call.
  *
- * <h2><a id="threads">Threads</a></h2>
- *
  * <p>
- * Every method may be called from any thread or Vert.x context. The returned futures complete on a Vert.x context, not
- * always the caller's. Encrypting and decrypting run on worker threads, never on an event loop.
+ * Every method may be called from any Vert.x context. The returned futures complete on a Vert.x context, not always the
+ * caller's.
  *
  * @see dev.cloudeko.kms.KeyManagementService
  */

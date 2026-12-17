@@ -34,7 +34,7 @@ final class KeysetFile {
   }
 
   /**
-   * Opens the keyset in the file, or makes it when the file is missing. It runs on a worker thread.
+   * Opens the keyset in the file, or makes it when the file is missing.
    *
    * @return the keyset, or a {@link FileSystemException} naming the file, with the reason after a colon, when the file
    * cannot be read or written, is not a keyset, or has keys that do not encrypt with AES-GCM
