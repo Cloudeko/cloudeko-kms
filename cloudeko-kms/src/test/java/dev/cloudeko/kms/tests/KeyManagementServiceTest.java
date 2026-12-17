@@ -31,6 +31,8 @@ import java.util.concurrent.TimeoutException;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledOnOs;
+import org.junit.jupiter.api.condition.OS;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -290,6 +292,7 @@ class KeyManagementServiceTest extends VertxTest {
     }
 
     @ParameterizedTest
+    @EnabledOnOs(OS.LINUX)
     @CsvSource({ "106, false", "107, true", "200, true" })
     void failsWithASocketPathOfMoreThan106Bytes(int length, boolean fails) throws TimeoutException {
       Path socket = folder.resolve("s".repeat(length - folder.toString().length() - 1));
