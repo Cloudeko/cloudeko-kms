@@ -21,8 +21,8 @@ The service makes its key in `/var/lib/cloudeko/kms/keyset.json` the first time 
 | `Encrypt`   | Encrypts a data key of 1 to 64 bytes |
 | `Decrypt`   | Decrypts what `Encrypt` returned     |
 
-Each release has the native binary for Linux on x64 and arm64, as `cloudeko-kms-linux-x64` and
-`cloudeko-kms-linux-arm64`.
+Each release has the native binary for Linux on x64 and arm64, Windows on x64 and macOS on arm64, as
+`cloudeko-kms-linux-x64`, `cloudeko-kms-linux-arm64`, `cloudeko-kms-windows-x64.exe` and `cloudeko-kms-macos-arm64`.
 
 ## Modules
 

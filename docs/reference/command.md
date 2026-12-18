@@ -36,7 +36,7 @@ When the service cannot start, it prints one of these errors to the standard err
 | ------------------------------------------------------- | ----------------------------------------------------------- |
 | `Data folder '<DATA_DIR>' cannot be created: <REASON>`        | `<DATA_DIR>` is a file, or its parent folder cannot be written |
 | `Keyset file '<DATA_DIR>/keyset.json' cannot be opened: <REASON>` | The file is not a keyset of AES-GCM keys, or it cannot be read or written |
-| `Socket '<SOCKET>' cannot be opened: <REASON>`                | The folder of the socket is missing, or the path has more than 106 bytes |
+| `Socket '<SOCKET>' cannot be opened: <REASON>`                | The folder of the socket is missing, or the path has more than 106 bytes on Linux |
 
 A crash during the first start can leave a `keyset.json` that is cut off. The next start then fails with the keyset
 error. Delete the file to start again with a new key. Do this only when the service has not encrypted a data key
