@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/Cloudeko/cloudeko-kms/compare/v0.1.0...v0.1.1) (2026-12-19)
+
+
+### Dependencies
+
+* update dependency dev.cloudeko:cloudeko-parent to v0.1.1 ([#5](https://github.com/Cloudeko/cloudeko-kms/issues/5)) ([4bc9838](https://github.com/Cloudeko/cloudeko-kms/commit/4bc983824a87ddebb0ab50ecd8244822a283d8cb))
+
 ## 0.1.0 (2026-12-15)
 
 
