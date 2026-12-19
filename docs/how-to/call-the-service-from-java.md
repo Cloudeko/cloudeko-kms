@@ -10,7 +10,7 @@ A Java program calls the service through `KeyServiceGrpcClient`, a Vert.x gRPC c
    <dependency>
      <groupId>dev.cloudeko</groupId>
      <artifactId>cloudeko-kms-api</artifactId>
-     <version>0.1.1-SNAPSHOT</version>
+     <version>0.1.1</version>
    </dependency>
    <dependency>
      <groupId>io.vertx</groupId>
