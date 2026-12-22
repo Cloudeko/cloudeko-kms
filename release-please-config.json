@@ -12,8 +12,6 @@
     ".": {
       "changelog-path": "CHANGELOG.md",
       "extra-files": [
-        "cloudeko-kms-api/pom.xml",
-        "cloudeko-kms/pom.xml",
         "docs/how-to/call-the-service-from-java.md"
       ]
     }
