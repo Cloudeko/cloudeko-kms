@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/Cloudeko/cloudeko-kms/compare/v0.1.1...v0.1.2) (2026-12-24)
+
+
+### Fixes
+
+* the native image uses the settings of cloudeko-parent ([da9938a](https://github.com/Cloudeko/cloudeko-kms/commit/da9938a13418090e07e85bab05589a842d795f98))
+
 ## [0.1.1](https://github.com/Cloudeko/cloudeko-kms/compare/v0.1.0...v0.1.1) (2026-12-19)
 
 
