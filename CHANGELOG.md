@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/Cloudeko/cloudeko-kms/compare/v0.1.2...v0.1.3) (2026-12-28)
+
+
+### Fixes
+
+* the windows binary builds with graalvm community 25.6 ([05199ef](https://github.com/Cloudeko/cloudeko-kms/commit/05199efc2e050ef290ae5da563f5098b18d698a0))
+
 ## [0.1.2](https://github.com/Cloudeko/cloudeko-kms/compare/v0.1.1...v0.1.2) (2026-12-24)
 
 
